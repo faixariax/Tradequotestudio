@@ -37,7 +37,26 @@ input[type=range]{width:100%;height:48px;accent-color:var(--green)}
 .price span{color:var(--soft);font-size:.85rem}
 label{display:block;font-weight:700;font-size:.9rem;margin-bottom:10px}
 label input{display:block;width:100%;min-height:50px;margin-top:4px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:16px system-ui,sans-serif}
-.mail{margin-top:14px;padding:14px;border:2px dashed var(--green);border-radius:12px;background:var(--tint);white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem}
+.alert-h{margin:20px 0 8px;font-size:1rem}
+.badge{display:inline-block;margin-bottom:10px;padding:6px 10px;border-radius:20px;background:var(--tint);color:#065F46;font-size:.78rem;font-weight:700;line-height:1.3}
+.alert{background:var(--navy);color:#fff;border-radius:14px;border-top:6px solid var(--green);padding:14px;font-size:.95rem}
+.alert-top{display:flex;justify-content:space-between;gap:8px;font-weight:800;margin-bottom:10px}
+.alert-top span{color:var(--soft);font-weight:400;font-size:.85rem;white-space:nowrap}
+.alert dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.alert dt{color:var(--soft)}
+.alert dd{margin:0;overflow-wrap:anywhere;font-weight:600}
+.range{margin-top:12px;padding:10px;border-radius:10px;background:#1E293B;color:var(--amber);text-align:center;font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums}
+.range small{display:block;color:var(--soft);font-size:.75rem;font-weight:400}
+.mock{text-align:left;margin-top:16px}
+.ok{margin-top:16px;padding:16px;border-radius:12px;background:var(--tint);border:2px solid var(--green);font-weight:700}
+#err{color:#B91C1C;font-weight:700;font-size:.9rem;margin:8px 0 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border:0}
+.faq summary{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-size:1.6rem;color:#047857}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 16px;color:var(--mute)}
 .versus{display:grid;gap:12px}
 @media(min-width:600px){.versus{grid-template-columns:1fr 1fr}}
 .versus h3{margin:0;font-size:1.15rem}
@@ -131,8 +150,9 @@ footer{padding:32px 0;text-align:center;color:var(--soft);font-size:.85rem}
 <label>Phone<input name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-0123"></label>
 <label>Email<input name="email" type="email" autocomplete="email" placeholder="jane@example.com"></label>
 <button class="btn">Get My Exact Quote</button>
-<p style="margin:12px 0 0;font-size:.85rem;color:var(--mute)">Demo preview: nothing is sent or saved. Sample rates only; your calculator uses your pricing.</p>
-<div class="mail" id="mail" aria-live="polite"></div>
+<h3 class="alert-h">What You Receive in Your Inbox / Phone</h3>
+<div class="badge">Live Contractor Alert Preview — Sent instantly to your email &amp; SMS on your real site</div>
+<div class="alert" id="alert" aria-live="polite"></div>
 </form>
 </section>
 
@@ -158,9 +178,26 @@ footer{padding:32px 0;text-align:center;color:var(--soft);font-size:.85rem}
 <section>
 <div class="card cta">
 <h2>Want a Free Custom Mockup With Your Brand Colors?</h2>
-<p>Message us back on Instagram or Facebook, or email us, to see a 15-second demo built for your company.</p>
-<a class="btn" href="mailto:faixariax.webtools@gmail.com?subject=Free%20mockup%20request&amp;body=Company%20name%3A%0AServices%3A%0AWebsite%3A">Email for My Free Mockup</a>
+<p>Fill in the form below, or message us back on Instagram or Facebook, to see a 15-second demo built for your company.</p>
+<form class="mock" id="mock" action="https://formsubmit.co/faixariax.webtools@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New TradeQuote Free Mockup Request">
+<input type="hidden" name="_captcha" value="false">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<label>Company Name<input name="company" required autocomplete="organization" placeholder="Smith Epoxy Floors"></label>
+<label>Website URL or Instagram Handle<input name="website_or_instagram" required placeholder="smithepoxy.com or @smithepoxy"></label>
+<label>Your Email or Phone Number<input name="contact" required placeholder="you@company.com or (555) 555-0123"></label>
+<button class="btn">Send My Free 15-Second Mockup →</button>
+<p id="err" role="alert" hidden></p>
+</form>
 <button type="button" class="btn copy" id="copy">Copy faixariax.webtools@gmail.com</button>
+</div>
+</section>
+<section>
+<h2>Quick answers</h2>
+<div class="card faq">
+<details><summary>Does this work with Wix, Squarespace, WordPress, or GoDaddy?</summary><p>Yes—just paste 1 snippet of code or link your existing “Get a Quote” button.</p></details>
+<details><summary>Can I change my prices later?</summary><p>Yes, we give you the clean source files and show you how to edit any rate in 30 seconds, or we update it for you free for 30 days.</p></details>
+<details><summary>How do I receive the leads?</summary><p>Every quote request is sent straight to your email inbox with the homeowner’s contact info and project specs.</p></details>
 </div>
 </section>
 </main>
@@ -194,7 +231,17 @@ function preview(){
   if(active==='concrete')specs.push($('#sqv').textContent+' sq ft');
   const t=$('.toggle',d);
   if(t&&t.getAttribute('aria-pressed')==='true')specs.push(t.textContent);
-  $('#mail').textContent=`Sample email to the contractor\n\nSubject: New quote request: ${$(`[data-tab="${active}"]`).textContent}\nName: ${f.name.value||'Jane Homeowner'}\nPhone: ${f.phone.value||'(555) 555-0123'}\nEmail: ${f.email.value||'jane@example.com'}\nSpecs: ${specs.join(', ')}\nRange shown: ${$('output',d).textContent}`;
+  const rows=[['Name',f.name.value||'Jane Homeowner'],['Phone',f.phone.value||'(555) 555-0123'],['Email',f.email.value||'jane@example.com'],['Service',$(`[data-tab="${active}"]`).textContent],['Specs',specs.join(' · ')]];
+  const a=$('#alert');a.textContent='';
+  const hd=document.createElement('div');hd.className='alert-top';
+  const ttl=document.createElement('div');ttl.textContent='🔔 New quote request';
+  const when=document.createElement('span');when.textContent='Just now';
+  hd.append(ttl,when);
+  const dl=document.createElement('dl');
+  rows.forEach(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd)});
+  const rg=document.createElement('div');rg.className='range';rg.textContent=$('output',d).textContent;
+  const lab=document.createElement('small');lab.textContent='Estimated price range shown';rg.prepend(lab);
+  a.append(hd,dl,rg);
 }
 $$('.demo .opt').forEach(b=>b.onclick=()=>{
   if(b.classList.contains('toggle'))b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
@@ -209,11 +256,23 @@ $$('[data-tab]').forEach(b=>b.onclick=()=>{
 });
 $('#sq').oninput=calc;
 $('#lead').oninput=preview;
-$('#lead').onsubmit=e=>{e.preventDefault();preview();$('#mail').scrollIntoView({block:'nearest'})};
+$('#lead').onsubmit=e=>{e.preventDefault();preview();$('#alert').scrollIntoView({block:'nearest'})};
 $('#copy').onclick=async e=>{
   const b=e.currentTarget;
   try{await navigator.clipboard.writeText('faixariax.webtools@gmail.com');b.textContent='Email copied'}
   catch{b.textContent='Press and hold to copy: faixariax.webtools@gmail.com';b.style.userSelect='text'}
+};
+$('#mock').onsubmit=async e=>{
+  e.preventDefault();
+  const f=e.currentTarget,btn=$('button',f);
+  $('#err').hidden=true;btn.disabled=true;btn.textContent='Sending…';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/faixariax.webtools@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+    if(!r.ok)throw new Error('send failed');
+    const ok=document.createElement('div');ok.className='ok';ok.setAttribute('role','status');
+    ok.textContent='Thanks! Your request is in. We’ll reach out with your free 15-second mockup.';
+    f.replaceWith(ok);
+  }catch{f.submit()}
 };
 calc();
 </script>
